@@ -22,3 +22,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Carpeta de descompresión del ZIP semanal: su contenido se copia a la raíz y no se sube
+subir/
