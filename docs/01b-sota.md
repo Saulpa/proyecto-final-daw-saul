@@ -14,7 +14,7 @@ Búsqueda hecha con buscadores web (DuckDuckGo y Google) y navegación directa d
 | P4 | ¿Qué tamaño tiene el mercado español de vehículos de ocasión? | Notas de prensa de Faconauto (faconauto.com) y nota de prensa de Wallapop | 2026-11-13 |
 | P5 | ¿Qué propone la alternativa no digital (revisión física y papeleo) a la hora de comprar un coche de ocasión? | Guía «Comprar coche de segunda mano» de la OCU | 2026-11-13 |
 
-**Preguntas pendientes.** P6: ¿qué concesionarios online de ocasión ofrecen ya vistas 360º o 3D en sus fichas? (webs oficiales, todavía por determinar). P7: ¿qué componentes 3D ya hechos existen y qué limitan frente a three.js? (documentación de `<model-viewer>` y de Sketchfab, todavía por determinar).
+**Preguntas pendientes.** P6: ¿qué concesionarios online de ocasión ofrecen ya vistas 360º o 3D en sus fichas? (Sevencars revisado el 2026-11-26: en sus fichas no las ofrece; quedan Flexicar, Clicars y AutoHero). P7: ¿qué componentes 3D ya hechos existen y qué limitan frente a three.js? (documentación de `<model-viewer>` y de Sketchfab, todavía por determinar).
 
 ## 2. Soluciones existentes (CE 1a, 1c, 2a)
 
@@ -27,56 +27,94 @@ Búsqueda hecha con buscadores web (DuckDuckGo y Google) y navegación directa d
 | **CloudPano** | Concesionarios y profesionales que quieren recorrer un vehículo o un inmueble en 360º | Software en la nube de recorridos 360º y «spins» (giros) de vehículo, con embebido en la web y creación desde el móvil | Freemium: 3 recorridos gratis que caducan a los 120 días; plan PRO 27 $/mes; plan PRO PLUS 33 $/mes facturado anualmente | https://www.cloudpano.com/learn/cloudpano-pricing (2026-11-13) | `leído` |
 | **three.js**, ejemplo `webgl_materials_car` | Desarrolladores web | Biblioteca JavaScript de gráficos 3D en el navegador con WebGL; el ejemplo «car materials» pinta la carrocería de un Ferrari 458 Italia sobre su modelo (autor: vicent091036) | Gratuita y de código abierto (licencia MIT) | https://threejs.org/examples/webgl_materials_car.html y https://raw.githubusercontent.com/mrdoob/three.js/dev/LICENSE (2026-11-13) | `leído` |
 | **Guía de compra de coche de segunda mano de la OCU** (alternativa no digital) | Consumidores particulares | Proceso físico de compra: revisión del coche y prueba en carretera, contratación de una revisión profesional, revisión de papeles y negociación del precio con guías de valores; sin plataforma ni visualización 3D | Servicio de la OCU (contenido generalmente para socios); el proceso descrito no exige coste de plataforma | https://www.ocu.org/coches/coches/informe/comprar-coche-segunda-mano (2026-11-13) | `leído` |
+| **Sevencars** | Particulares que buscan coche de ocasión | Concesionario online de ocasión con catálogo y ficha de cada vehículo; en las fichas revisadas no hay vista 360º ni 3D | sin comprobar | https://www.sevencars.es/ (2026-11-26) | `leído` |
 
-**Pendiente de comprobar (aún no son soluciones revisadas).** P6: si algún concesionario online de ocasión ofrece vistas 360º o 3D en sus fichas. P7: qué control de cámara, transiciones y materiales permiten `<model-viewer>` y Sketchfab.
+**Pendiente de comprobar (aún no son soluciones revisadas).** P6: revisado Sevencars el 2026-11-26; en sus fichas no hay vistas 360º ni 3D, y quedan por revisar Flexicar, Clicars y AutoHero. P7: qué control de cámara, transiciones y materiales permiten `<model-viewer>` y Sketchfab.
 
 ## 3. Modelos de negocio (CE 1d, 1e)
 
-*Qué **patrones** se repiten en las soluciones del apartado 2 (suscripción, *freemium*, comisión por operación, licencia, publicidad, servicio gratuito o público) y por qué. Describe con un **Business Model Canvas** (opcional; el profesor te da el material) **2-3 casos**. Termina con el modelo que seguiría **tu** proyecto, o qué ahorra o mejora si no es un negocio.*
+**Patrones que se repiten.** Todos salen de lo documentado en el apartado 2.
 
 | Patrón | Soluciones que lo usan | Ventaja | Riesgo |
 |---|---|---|---|
-| [RELLENAR] | | | |
+| Publicación gratuita con servicios de pago | coches.net, AutoScout24, Wallapop | Publicar no cuesta nada y los ingresos llegan de quien quiere destacar | El anunciante compite con miles de anuncios y paga para que le vean |
+| *Freemium* con suscripción | CloudPano | Se prueba el producto gratis y se cobra a quien lo usa de forma continua | El coste se repite cada mes y el cliente lo compara con alternativas gratuitas |
+| Servicio a medida (B2B) | CUPRA con MHP | Ingresos altos por proyecto y control total del resultado | Depende de pocos clientes y hay que desarrollar cada encargo |
+| Venta directa del vehículo | Sevencars | El ingreso viene de la operación de compraventa, no de la publicidad | Exige stock, financiación y garantías; la web es solo el escaparate |
+| Código abierto | three.js (licencia MIT) | Uso y modificación gratuitos | No genera ingresos por sí mismo: alguien tiene que integrarlo |
+| Contenido para socios | OCU | Ingreso estable y contenido con autoridad | Compite con el contenido gratuito de otros medios |
+
+No se ha documentado ningún caso de **comisión por operación** ni de **publicidad** entre las soluciones revisadas; si aparece en H2, se añadirá a la tabla.
+
+**Los tres casos.**
+
+- **coches.net.** Portal de anuncios con publicación gratuita con carácter general. Los ingresos vienen de los servicios de pago para destacar anuncios y del «Pack Segundamano», que publica en otros portales del grupo. Su fuerza es la audiencia; su coste, mantener el portal y el tráfico, que no se detalla en la fuente.
+- **CloudPano.** Software de recorridos 360º en la nube con modelo *freemium*: 3 recorridos gratis que caducan a los 120 días, plan PRO de 27 $/mes y plan PRO PLUS de 33 $/mes facturado anualmente. Cobra por uso continuado, no por vehículo, y el cliente no posee el software.
+- **Sevencars.** Concesionario online de ocasión: el ingreso es la venta del vehículo de su catálogo, no una cuota ni un anuncio. En las fichas revisadas no ofrece 360º ni 3D. Su **modelo de precio no se ha comprobado** (`sin comprobar` en el apartado 2), así que no se afirma nada sobre márgenes ni financiación.
+
+**El modelo de mi proyecto.** No es un negocio: es un **encargo simulado** para un concesionario multimarca, sin cobro y con **coste de software 0 €** (three.js es MIT). Frente a contratar CloudPano, **ahorra la cuota mensual** y no depende de una herramienta de terceros; frente a publicar en un portal, **ahorra los servicios de pago** y controla el catálogo, los filtros y el visor, aunque **pierde la audiencia** de millones de anuncios que tienen los portales. Lo que no ahorra es tiempo: el desarrollo del catálogo, la API y el showroom corre a cargo del proyecto.
 
 ## 4. Herramientas y tecnologías (CE 2a, 2b)
 
-*Para cada decisión técnica importante (lenguaje y *framework*, base de datos, despliegue, autenticación…), compara **2-3 opciones con los mismos criterios**. Marca la que eliges.*
+**Cómo leer la tabla.** La madurez y la curva de aprendizaje son una valoración propia; el coste se mide contra la restricción REST-04 (0 €).
 
 | Decisión | Opción | Madurez | Licencia | Coste | Curva de aprendizaje | Encaje con el ciclo | Elegida |
 |---|---|---|---|---|---|---|---|
-| [RELLENAR: p. ej. base de datos] | | | | | | | |
+| Framework del servidor | Spring Boot con Java 21 | alta | código abierto | 0 € | media: ya se ha usado algo | directo (módulo 0613) | **sí** |
+| Framework del servidor | Node.js con Express | alta | código abierto | 0 € | media | no cubre el Java del ciclo | no |
+| Framework del servidor | Django (Python) | alta | código abierto | 0 € | media | no cubre el Java del ciclo | no |
+| Base de datos | PostgreSQL | alta | código abierto | 0 € | baja: SQL ya se domina | directo (módulo 0613) | **pendiente** |
+| Base de datos | MySQL | alta | código abierto | 0 € | baja: SQL ya se domina | directo (módulo 0613) | **pendiente** |
+| Base de datos | H2 | media | código abierto | 0 € | baja | solo pruebas, no producción | no |
+| Visor 3D | three.js | alta | MIT (apartado 2) | 0 € | alta: se parte de cero | módulo 0612 | **sí** |
+| Visor 3D | `<model-viewer>` | alta | por comprobar | 0 € | baja | por comprobar (P7) | no |
+| Visor 3D | Sketchfab embebido | alta | por comprobar | plan gratuito y de pago | baja | por comprobar (P7) | no |
+| Despliegue | Servicio en la nube con plan gratuito | media | por comprobar | 0 € si el plan sigue siendo gratuito | media | módulo 0614 | pendiente |
+| Despliegue | Servidor propio o VPS | alta | — | coste mensual | media | módulo 0614 | no |
+| Autenticación | Sin cuentas de usuario | — | — | 0 € | — | ningún requisito pide registro | **sí** |
+| Autenticación | Registro con correo y contraseña | — | — | 0 € | media | obligaría a tratar datos personales (RNF-04) | no |
 
-*Cada decisión importante se convierte en una decisión registrada en [`decisiones/`](decisiones/0000-plantilla.md).*
+**Pendiente.** La base de datos sigue sin decidir entre PostgreSQL y MySQL, y el despliegue espera al tutor (módulo 0614).
+
+Cada decisión importante se registrará en `decisiones/`. Esa carpeta **todavía no existe**: se creará al cerrar la base de datos y el despliegue.
 
 ## 5. Hueco y diferenciación (CE 1e)
 
-**Qué no cubren las soluciones anteriores.** Los portales de anuncios (coches.net, AutoScout24, Wallapop) reúnen millones de anuncios, pero en las páginas revisadas la decisión de compra se apoya en fotografías planas y en una inspección posterior en el concesionario; no aparece una exploración desde varias vistas ni una personalización antes de contactar (pendiente de comprobar si algún anuncio ofrece vídeo o 360º). El configurador de fabricante estudiado (CUPRA con MHP) sí da una experiencia 3D inmersiva, pero es de una sola marca, orientado a vehículos nuevos y es un sistema cerrado, no un catálogo multimarca. CloudPano y los «spins» a 360º exigen sesiones de captura reales del vehículo y una suscripción desde 27 $/mes. three.js aporta la tecnología de render, pero es una biblioteca: no trae catálogo, filtros, fichas ni servidor. Falta comprobar los concesionarios online de ocasión y los visores 3D embebibles (P6 y P7).
-
-**Propuesta de valor.** Mi proyecto reúne en una sola aplicación dos piezas que hoy se reparten en productos distintos: un catálogo multimarca (nuevos, km 0 y ocasión) con búsqueda, filtros y comparador, y un showroom 3D donde el usuario mira el vehículo de frente, de lado y por arriba, lo gira libremente, lo ve girar sobre una plataforma y, en nuevos y km 0, le cambia el color de la carrocería, todo sin salir de la web y sin coste de licencias de software (three.js es MIT). En los vehículos de ocasión, el showroom se complementa con puntos de información sobre el equipamiento y el estado real, y con fotografías reales. Es una propuesta para que un concesionario pequeño dé a sus vehículos una presentación que hoy está sobre todo al alcance de los configuradores de las grandes marcas.
-
-**Límite honesto.** Para comprar hoy un coche con garantía, historial verificado y servicios como la Protección Mecánica de Wallapop, los grandes portales son mejores que mi proyecto: éste es un encargo simulado, sin transacción, sin verificación de kilometraje y sin catálogo real. Además, un modelo 3D genérico no refleja el estado real de un coche de ocasión concreto, por lo que el showroom ayuda a preseleccionar y no sustituye la revisión física. «Sin coste de licencias» se refiere al software: los modelos 3D tienen su propia licencia y su obtención cuesta tiempo. Su valor está en el proceso de desarrollo y en la experiencia de visualización, no en sustituir a un mercado consolidado.
+Los portales de anuncios (coches.net, AutoScout24 y Wallapop) reúnen millones de anuncios, pero en las páginas revisadas la compra se apoya en fotografías planas, sin vistas ni personalización antes de contactar. Mi proyecto aporta un catálogo multimarca (nuevos, km 0 y ocasión) con filtros, comparador y un showroom 3D con vistas, giro, rotación y cambio de color en nuevos y km 0, sin coste de licencias de software (three.js es MIT). Para comprar con garantía, historial verificado y servicios como la Protección Mecánica, los grandes portales son mejores que este encargo simulado. Y un modelo 3D genérico no refleja el estado real de un coche de ocasión: ayuda a preseleccionar, no sustituye la revisión física.
 
 ## 6. Decisiones derivadas (CE 1e, 1f, 2b)
 
-*Qué consecuencias tiene este estudio en tu proyecto.*
-
-- **Tipo de proyecto elegido** (enlaza con el apartado 3 de [`01-analisis.md`](01-analisis.md)): [RELLENAR]
-- **Requisitos que salen del estudio** (con su ID del apartado 4 de `01-analisis.md`): [RELLENAR]
-- **Decisiones técnicas** (enlace a cada archivo de `decisiones/`): [RELLENAR]
+- **Tipo de proyecto elegido:** desarrollo de una **aplicación web a medida** (apartado 3 de [`01-analisis.md`](01-analisis.md)). El estudio confirma que las soluciones existentes cubren la visualización o el catálogo, pero no las dos cosas en un mismo producto para un concesionario multimarca.
+- **Requisitos que salen del estudio:** RF-03, RF-04, RF-10 y RF-11 (showroom 3D: vistas, color, transiciones y puntos de información); RF-01 y RF-08 (búsqueda, filtros y orden, frente a los portales); RF-07 (API REST que sirve el catálogo); RNF-01, RNF-05, RNF-06 y RNF-07 (carga de los modelos, rendimiento, accesibilidad y alternativa sin WebGL); REST-06 (licencia de los modelos 3D).
+- **Decisiones técnicas:** Spring Boot con Java 21 y three.js, ya elegidas; la base de datos sigue **pendiente** (apartado 4). Los ficheros de `decisiones/` **aún no existen**: se crearán al cerrar cada decisión.
 
 ## 7. Fuentes y calidad (CE 2a)
 
-*Al menos **2 fuentes independientes** (no dos páginas de la misma empresa). Datos oficiales o primarios antes que blogs.*
-
 | # | Fuente (enlace) | Tipo | Fecha de acceso | Fiabilidad (alta / media / baja) y por qué |
 |---|---|---|---|---|
-| F1 | [RELLENAR] | | | |
+| F1 | Faconauto y GANVAM, nota del 06-10-2026 (https://www.faconauto.com/notas-de-prensa/los-turismos-de-ocasion-superan-16-millones-de-unidades-hasta-septiembre-un-26-mas) | Nota de prensa sectorial | 2026-11-13 | alta: patronal del sector con datos de cierre del periodo |
+| F2 | Faconauto y GANVAM, nota del 08-01-2026 (https://www.faconauto.com/notas-de-prensa/el-mercado-de-turismos-de-segunda-mano-cumple-las-previsiones-y-cierra-2025-superando-los-22-millones-de-unidades) | Nota de prensa sectorial | 2026-11-13 | alta: misma patronal, dato anual de 2025 |
+| F3 | Ley 37/1992, del IVA (https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740) | Normativa oficial (BOE) | 2026-11-23 | alta: texto consolidado del BOE |
+| F4 | Informe de situación de los concesionarios, Faconauto/ASTAVE, diciembre de 2015 (http://www.astave.org/ftp/20170710015152_informe-situacio--769-n-concesionarios-automocio--769-n-diciembre-2015.pdf) | Informe sectorial | 2026-11-13 | media: fuente sectorial, pero con datos de 2015 |
+| F5 | OCU, «Comprar coche de segunda mano» (https://www.ocu.org/coches/coches/informe/comprar-coche-segunda-mano) | Organización de consumidores | 2026-11-13 | media: parte del contenido es para socios |
+| F6 | CloudPano, página de precios (https://www.cloudpano.com/learn/cloudpano-pricing) | Web comercial | 2026-11-13 | media: precio declarado por la propia empresa y puede cambiar |
+| F7 | three.js, fichero de licencia en GitHub (https://raw.githubusercontent.com/mrdoob/three.js/dev/LICENSE) | Repositorio oficial | 2026-11-13 | alta: es el propio texto de la licencia |
+| F8 | Wallapop, nota de prensa del 18-06-2026 (https://about.wallapop.com/los-3-aspectos-a-revisar-antes-de-comprar-un-coche-de-segunda-mano-segun-wallapop) | Nota de prensa de la empresa | 2026-11-13 | baja: cifras declaradas por la propia empresa, no auditadas |
+
+El estado (`leído` / `sin leer`) de cada fuente figura en el apartado 2 de este documento y en `01-analisis.md`.
 
 ## 8. Límites
 
-*Qué **no pudiste comprobar** y qué datos son estimaciones. Una lista corta y honesta es mejor que fingir certeza.*
-
-- [RELLENAR]
+- **Sevencars:** solo se revisaron fichas de vehículos, no el resto de la web; su modelo de precio figura como `sin comprobar`.
+- **Concesionarios online (P6):** faltan por revisar Flexicar, Clicars y AutoHero.
+- **Componentes 3D (P7):** no se han comparado `<model-viewer>` ni Sketchfab; sus filas del apartado 4 quedan «por comprobar».
+- **Cifras de Wallapop:** las declara la propia empresa; no están auditadas.
+- **Informe de Faconauto/ASTAVE:** es de 2015; se usa por la definición y los puestos, no por sus cifras.
+- **Demanda de visualización 3D:** sigue siendo una hipótesis; los datos de mercado no la demuestran.
+- **Licencias:** solo se ha comprobado la de three.js (MIT); Spring Boot, PostgreSQL, MySQL y el servicio de despliegue están sin comprobar.
+- **Convenio colectivo y artículos de consumo y marcas:** pendientes (apartado 5 de [`01-analisis.md`](01-analisis.md)).
+- **Tabla de patrones:** las ventajas y los riesgos son análisis propio, no datos de las fuentes.
+- **Calendario:** las fechas del guion son provisionales hasta que el centro apruebe el calendario.
 
 ---
 

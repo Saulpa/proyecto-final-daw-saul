@@ -57,22 +57,20 @@ Cubrir esa necesidad con un catálogo completo más un showroom 3D interactivo p
 | 7 | Página principal con vehículos destacados | no (deseable) |
 | 8 | Puntos de información sobre partes del vehículo (equipamiento, estado real) | no (deseable) |
 
-**Fuera de la primera versión mínima** (la que se quiere tener funcionando antes del 31-mar): vista inferior, vista interior del habitáculo y cambio de llantas. Dependrán de los modelos 3D disponibles y de la viabilidad técnica, y se concretarán con el tutor (apartado 5 de la propuesta).
+**Fuera de la primera versión mínima** (la que se quiere tener funcionando antes del 31-mar): vista inferior, vista interior del habitáculo y cambio de llantas. Dependerán de los modelos 3D disponibles y de la viabilidad técnica, y se concretarán con el tutor (apartado 5 de la propuesta).
 
 ## 7. Tecnologías previstas
 
 | Tecnología | Para qué | Nivel actual (nada / algo / bien) |
 |---|---|---|
-| HTML5 + CSS3 (responsive) | Estructura y estilo de la interfaz, fichas y diseño adaptable | pendiente |
-| JavaScript (ES6+) | Lógica de cliente: filtros, favoritos, comparación, control del showroom | pendiente |
-| Three.js (WebGL) | Showroom 3D: cámara, transiciones, materiales y personalización | pendiente (habrá que aprenderlo) |
-| Spring Boot con Java 21 | Backend REST que sirve el catálogo | pendiente |
-| SQL (MySQL o PostgreSQL) | Almacenar vehículos y datos del catálogo | pendiente |
-| Git y GitHub | Control de versiones y entrega de avances | pendiente |
-| Despliegue de aplicaciones web | Publicar la aplicación (según módulo 0614) | pendiente |
-| Modelos 3D (glTF/GLB) | Obtener, optimizar y licenciar los modelos del showroom | pendiente |
-
-**Pendiente (Saúl):** rellenar la columna «Nivel actual» con tu nivel real (nada / algo / bien).
+| HTML5 + CSS3 (responsive) | Estructura y estilo de la interfaz, fichas y diseño adaptable | algo |
+| JavaScript (ES6+) | Lógica de cliente: filtros, favoritos, comparación, control del showroom | algo |
+| Three.js (WebGL) | Showroom 3D: cámara, transiciones, materiales y personalización | nada (habrá que aprenderlo) |
+| Spring Boot con Java 21 | Backend REST que sirve el catálogo | algo |
+| SQL (MySQL o PostgreSQL) | Almacenar vehículos y datos del catálogo | bien |
+| Git y GitHub | Control de versiones y entrega de avances | algo |
+| Despliegue de aplicaciones web | Publicar la aplicación (según módulo 0614) | algo |
+| Modelos 3D (glTF/GLB) | Obtener, optimizar y licenciar los modelos del showroom | nada (habrá que aprenderlo) |
 
 Los niveles se ajustan en la conversación con el tutor; el PDF define el qué, no el cómo técnico definitivo.
 

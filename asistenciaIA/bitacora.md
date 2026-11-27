@@ -25,3 +25,11 @@ Esta bitácora **hace de declaración de uso de IA** del módulo.
 | 2026-11-19 | OpenCode con `opencode/deepseek-v4.1-flash-free` | Marcar la revisión humana de las filas del repositorio del curso | Las 10 filas del curso pasan de `pendiente` a `no aplica (repositorio del curso)`. No es una firma: esas revisiones corresponden a la bitácora del otro repositorio | `asistenciaIA/bitacora.md` | pe| |
 
 **Repositorio:** las filas marcadas con *(repositorio del curso)* ocurrieron en el repositorio del curso (plantillas, herramientas y validaciones), no en este. Las que no llevan marca son de este repositorio.
+
+## Desde 2026-11-24 (formato simplificado)
+
+| Fecha | Agente y modelo | Qué se pidió y qué decidí yo | Dónde quedó |
+|---|---|---|---|
+| 2026-11-24 | `documentador` · `opencode/big-pickle` | Pidió completar el apartado 5 y el registro de tutoría; eligió alias, repo público, seguimiento por correo y aceptó 8,5 h estimadas | `docs/publicacion-y-privacidad.md`, `docs/registro-tutoria.md` |
+| 2026-11-26 | `documentador` · `pendiente` | Pidió dejar el apartado 5 del SOTA en un solo párrafo; se juntaron las tres partes y se acortó el texto | `docs/01b-sota.md` |
+| 2026-11-27 | `documentador` · `opencode/deepseek-v4.1-flash-free` | Pidió escribir el apartado 3 del SOTA; eligió tres casos (coches.net, CloudPano y Sevencars), encargo simulado con coste 0 € y sin canvas | `docs/01b-sota.md` |

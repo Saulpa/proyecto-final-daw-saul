@@ -4,7 +4,7 @@
 
 **Sector.** Distribución y venta de vehículos nuevos y de ocasión (concesionarios y canales digitales) y servicios asociados de posventa. El informe conjunto de Faconauto y ASTAVE define a los concesionarios como pequeñas y medianas empresas, en su mayoría de carácter familiar, que se dedican a la distribución, venta y servicio posventa de automóviles de un fabricante o importador como empresarios independientes, en su propio nombre y bajo su responsabilidad (Informe de situación de los concesionarios de automoción, Faconauto/ASTAVE, con datos de cierre de 2015; sólo se usa de él la definición y la estructura de puestos, no sus cifras; consultado el 2026-11-13). A ese canal tradicional se han añadido los intermediarios digitales (portales de anuncios, marketplaces y proveedores de software y de visualización 3D).
 
-**Clasificación de empresas del sector (7).** Todas consultadas el 2026-11-13.
+**Clasificación de empresas del sector (8).** Todas consultadas el 2026-11-13, salvo Sevencars (2026-11-26).
 
 | Empresa | Tipo organizativo | Producto o servicio que ofrece | Fuente (documento o página) | Tipo de fuente | Enlace y fecha de acceso | Estado (`leído` / `sin leer`) |
 |---|---|---|---|---|---|---|
@@ -15,8 +15,9 @@
 | CloudPano | Proveedor de software en la nube (SaaS) de visualización | Recorridos 360º y giros de vehículo para concesionarios, con planes gratuitos y de pago | Página de precios | Web oficial | https://www.cloudpano.com/learn/cloudpano-pricing (2026-11-13) | `leído` |
 | Galdón Software | Proveedor de software de gestión (DMS/ERP) para el sector | ERP para concesionarios que conecta las áreas de vehículos, ventas, recambios, taller y administración | Página del ERP para concesionarios | Web oficial | https://www.galdon.com/erp-concesionarios-dms (2026-11-13) | `leído` |
 | Faconauto / ASTAVE | Asociación empresarial (patronal sectorial) | Representación, informes y estudios del sector de la distribución y venta de vehículos | Informe de situación de los concesionarios de automoción, diciembre de 2015 | Informe sectorial (PDF) | http://www.astave.org/ftp/20170710015152_informe-situacio--769-n-concesionarios-automocio--769-n-diciembre-2015.pdf (2026-11-13) | `leído` |
+| Sevencars | Concesionario online de ocasión | Venta de coches de ocasión con catálogo y ficha de cada vehículo en su web; en las fichas revisadas no hay vista 360º ni 3D | Fichas de vehículos de su web | Web oficial | https://www.sevencars.es/ (2026-11-26) | `leído` |
 
-**Pendiente de comprobar (antes de H1):** falta añadir a la tabla al menos un **concesionario online de ocasión** (competidor directo del proyecto) y comprobar en su web oficial si ofrece vistas 360º o 3D. Candidatos a revisar, sin verificar todavía: Flexicar, Clicars, AutoHero.
+**Comprobado el 2026-11-26:** Sevencars (https://www.sevencars.es/) es un concesionario online de ocasión que puede competir con este proyecto; en las fichas de vehículos revisadas no ofrece vista 360º ni 3D. Solo se revisaron esas fichas, no el resto de la web. Queda pendiente revisar otros concesionarios online (Flexicar, Clicars, AutoHero) para H2.
 
 **Empresa tipo: concesionario multimarca con venta de vehículos de ocasión y posventa.**
 
@@ -84,37 +85,44 @@ Se elige, por tanto, el desarrollo propio: es el único que permite integrar cat
 
 **Alcance del catálogo (decisión a confirmar con el tutor).** El catálogo incluye vehículos nuevos, km 0 y de ocasión, con un campo «estado». La personalización de color y llantas solo se ofrece en nuevos y km 0, porque un coche de ocasión no se puede repintar; en los de ocasión el showroom se complementa con puntos de información sobre el estado real y con fotografías reales.
 
-## 4. Requisitos y restricciones (CE 1f)
+## 4. Objetivos, requisitos y restricciones (CE 1f)
+
+**Objetivos.** Cada uno lleva su ID y su medida; los requisitos de la tabla siguiente se agrupan bajo ellos en la matriz.
+
+- **OBJ-01 · Consultar y filtrar el catálogo.** Que una persona interesada encuentre vehículos por marca, modelo, precio, año, kilometraje, combustible y estado. *Medida:* las pruebas de RF-01, RF-02, RF-07, RF-08 y RF-09 pasan con datos de prueba.
+- **OBJ-02 · Explorar el vehículo en 3D.** Que esa persona vea el vehículo desde varias vistas, lo gire y cambie el color antes de contactar. *Medida:* las pruebas de RF-03, RF-04, RF-10 y RF-11 pasan en el navegador.
+- **OBJ-03 · Guardar, comparar y contactar.** Que pueda guardar favoritos, compararlos y enviar una solicitud de información. *Medida:* las pruebas de RF-05 y RF-06 pasan y la solicitud queda almacenada en el servidor.
+- **OBJ-04 · Cumplir calidad, plazo y normativa.** Que la aplicación cumpla rendimiento, usabilidad, privacidad y plazo. *Medida:* RNF-01 a RNF-08 y REST-01 a REST-06 se verifican con sus pruebas, con H1 el 26-11-2026 y el MVP antes del 31-03-2027.
 
 Requisitos tomados de [`01b-sota.md`](01b-sota.md) y del proyecto descrito en [`00-documentoInicio.md`](00-documentoInicio.md) y en la propuesta (PDF). Prioridad: **M** = imprescindible para el MVP; **S** = deseable; **C** = si hay tiempo.
 
-| ID | Requisito | Tipo | Prior. | Cómo se verifica |
-|---|---|---|---|---|
-| RF-01 | Listar el catálogo con filtros por marca, modelo, precio, año, kilometraje, combustible y estado (nuevo, km 0, ocasión) | funcional | M | Prueba funcional: aplicar cada filtro sobre datos de prueba y comprobar que solo aparecen vehículos que lo cumplen |
-| RF-02 | Mostrar la ficha técnica de cada vehículo (datos, precio y fotografías) | funcional | M | Abrir la ficha desde la lista y comprobar campo por campo que coincide con la base de datos |
-| RF-03 | Mostrar el showroom 3D con vistas predefinidas frontal, lateral, trasera y superior, vista libre (girar, acercar y alejar) y vista rotativa automática sobre la plataforma | funcional | M | Prueba en navegador: seleccionar cada vista y comprobar la posición de la cámara; en la rotativa, que el modelo gira solo |
-| RF-04 | Cambiar el color de la carrocería en el showroom (vehículos nuevos y km 0 con modelo compatible) y ver el cambio en el modelo 3D | funcional | M | Elegir cada color disponible y comprobar visualmente el cambio del material de la carrocería |
-| RF-05 | Marcar vehículos como favoritos y compararlos en una tabla con los mismos campos | funcional | S | Añadir dos vehículos y comprobar que aparecen en la comparación con todos los campos |
-| RF-06 | Enviar una solicitud de información desde un formulario asociada al vehículo consultado | funcional | M | Enviar el formulario con datos ficticios y comprobar que la petición llega al servidor y se almacena |
-| RF-07 | Exponer los datos del catálogo y de la ficha mediante una API REST que devuelve JSON | funcional | M | cURL o Postman: los endpoints del catálogo responden 200 con JSON válido |
-| RF-08 | Ordenar el catálogo (al menos por precio, año y kilometraje) | funcional | S | Ordenar sobre datos de prueba y comprobar el orden ascendente y descendente |
-| RF-09 | Página principal con vehículos destacados y accesos al catálogo y al contacto | funcional | S | Comprobar que los destacados salen de la base de datos y los enlaces funcionan |
-| RF-10 | Transición de cámara animada al abrir el showroom desde la ficha y al cambiar de vista | funcional | M | Prueba en navegador: la cámara se desplaza de forma continua (sin salto) entre vistas |
-| RF-11 | Puntos de información sobre partes del vehículo (equipamiento y, en ocasión, estado real) | funcional | C | Pulsar cada punto y comprobar que muestra su texto y que la cámara se coloca en la zona |
-| RNF-01 | El primer contenido relevante (LCP) de la página del catálogo se muestra en 2,5 s o menos en el percentil 75 de las cargas | no funcional | M | Auditoría con Lighthouse o PageSpeed Insights. Umbral de los Core Web Vitals (https://web.dev/articles/vitals, 2026-11-13) |
-| RNF-02 | La interfaz es usable sin scroll horizontal desde 320 px de ancho | no funcional | M | Modo responsive de DevTools a 320, 375, 768 y 1440 px |
-| RNF-03 | El showroom se mueve con fluidez (objetivo: 30 fotogramas por segundo o más en un ordenador de gama media) | no funcional | M | Pendiente: decidir herramienta y equipo de medición (antes de H3) |
-| RNF-04 | La aplicación no almacena datos personales reales; el formulario muestra un aviso de demo («no introduzcas datos reales») | no funcional | M | Revisar el esquema de la base de datos (sin campos identificativos reales) y comprobar que el aviso es visible |
-| RNF-05 | Peso y carga de los modelos 3D: objetivo provisional de ≤ 10 MB por modelo (formato GLB, comprimido si hace falta) y carga inicial del showroom en un tiempo razonable | no funcional | M | Medir peso del archivo y tiempo de carga con la red limitada de DevTools; el valor se ajusta tras la prueba de viabilidad 3D |
-| RNF-06 | Accesibilidad: objetivo WCAG 2.1 nivel AA en catálogo, fichas y formulario; el showroom ofrece una alternativa con fotografías | no funcional | S | Lighthouse (accesibilidad) y revisión manual con teclado |
-| RNF-07 | Si el navegador no soporta WebGL, la ficha sigue mostrando fotografías y un mensaje claro en lugar del showroom | no funcional | S | Desactivar WebGL en el navegador y comprobar el mensaje y las fotografías |
-| RNF-08 | Seguridad básica: validación en servidor del formulario y de los parámetros de filtro (consultas parametrizadas), CORS restringido y límite de envíos del formulario | no funcional | S | Pruebas con entradas inválidas y con intentos de inyección sobre datos de prueba |
-| REST-01 | Plazo: H1 el 26-11-2026, H2 el 21-01-2027 y primera versión funcional antes del 31-03-2027 | restricción | M | Fechas de entrega y commits en el repositorio |
-| REST-02 | Tecnologías de partida (restricción académica del ciclo): HTML5, CSS3 y JavaScript ES6+ con three.js; Java 21 y Spring Boot; base de datos SQL (MySQL o PostgreSQL); Git y GitHub | restricción | M | Revisión del repositorio: archivos de proyecto y dependencias (pom.xml o build.gradle) |
-| REST-03 | Cumplir la LSSI-CE (aviso legal, política de cookies y comunicaciones comerciales), el RGPD y la LOPDGDD, sin datos personales reales | restricción | M | Revisión del aviso legal, la política de cookies, el formulario y que no se ceden datos a terceros |
-| REST-04 | Coste económico 0 €: solo herramientas gratuitas o de código abierto (three.js, licencia MIT) | restricción | M | Lista de dependencias sin licencias de pago |
-| REST-05 | Alcance: fuera de la primera versión quedan la vista inferior, el interior del habitáculo y el cambio de llantas | restricción | M | Revisión funcional antes de la entrega: esas tres funciones no deben estar en el MVP |
-| REST-06 | Modelos 3D en formato glTF/GLB con licencia que permita su uso y la modificación de materiales (por ejemplo CC0 o CC-BY con atribución); se anotan autor, licencia, enlace y peso de cada uno | restricción | M | Tabla de modelos en el repositorio y revisión de cada licencia |
+| ID | Requisito | Tipo y prioridad | Cómo se verifica |
+|---|---|---|---|
+| RF-01 | Listar el catálogo con filtros por marca, modelo, precio, año, kilometraje, combustible y estado (nuevo, km 0, ocasión) | funcional · M | Prueba funcional: aplicar cada filtro sobre datos de prueba y comprobar que solo aparecen vehículos que lo cumplen |
+| RF-02 | Mostrar la ficha técnica de cada vehículo (datos, precio y fotografías) | funcional · M | Abrir la ficha desde la lista y comprobar campo por campo que coincide con la base de datos |
+| RF-03 | Mostrar el showroom 3D con vistas predefinidas frontal, lateral, trasera y superior, vista libre (girar, acercar y alejar) y vista rotativa automática sobre la plataforma | funcional · M | Prueba en navegador: seleccionar cada vista y comprobar la posición de la cámara; en la rotativa, que el modelo gira solo |
+| RF-04 | Cambiar el color de la carrocería en el showroom (vehículos nuevos y km 0 con modelo compatible) y ver el cambio en el modelo 3D | funcional · M | Elegir cada color disponible y comprobar visualmente el cambio del material de la carrocería |
+| RF-05 | Marcar vehículos como favoritos y compararlos en una tabla con los mismos campos | funcional · S | Añadir dos vehículos y comprobar que aparecen en la comparación con todos los campos |
+| RF-06 | Enviar una solicitud de información desde un formulario asociada al vehículo consultado | funcional · M | Enviar el formulario con datos ficticios y comprobar que la petición llega al servidor y se almacena |
+| RF-07 | Exponer los datos del catálogo y de la ficha mediante una API REST que devuelve JSON | funcional · M | cURL o Postman: los endpoints del catálogo responden 200 con JSON válido |
+| RF-08 | Ordenar el catálogo (al menos por precio, año y kilometraje) | funcional · S | Ordenar sobre datos de prueba y comprobar el orden ascendente y descendente |
+| RF-09 | Página principal con vehículos destacados y accesos al catálogo y al contacto | funcional · S | Comprobar que los destacados salen de la base de datos y los enlaces funcionan |
+| RF-10 | Transición de cámara animada al abrir el showroom desde la ficha y al cambiar de vista | funcional · M | Prueba en navegador: la cámara se desplaza de forma continua (sin salto) entre vistas |
+| RF-11 | Puntos de información sobre partes del vehículo (equipamiento y, en ocasión, estado real) | funcional · C | Pulsar cada punto y comprobar que muestra su texto y que la cámara se coloca en la zona |
+| RNF-01 | El primer contenido relevante (LCP) de la página del catálogo se muestra en 2,5 s o menos en el percentil 75 de las cargas | no funcional · M | Auditoría con Lighthouse o PageSpeed Insights. Umbral de los Core Web Vitals (https://web.dev/articles/vitals, 2026-11-13) |
+| RNF-02 | La interfaz es usable sin scroll horizontal desde 320 px de ancho | no funcional · M | Modo responsive de DevTools a 320, 375, 768 y 1440 px |
+| RNF-03 | El showroom se mueve con fluidez (objetivo: 30 fotogramas por segundo o más en un ordenador de gama media) | no funcional · M | Pendiente: decidir herramienta y equipo de medición (antes de H3) |
+| RNF-04 | La aplicación no almacena datos personales reales; el formulario muestra un aviso de demo («no introduzcas datos reales») | no funcional · M | Revisar el esquema de la base de datos (sin campos identificativos reales) y comprobar que el aviso es visible |
+| RNF-05 | Peso y carga de los modelos 3D: objetivo provisional de ≤ 10 MB por modelo (formato GLB, comprimido si hace falta) y carga inicial del showroom en un tiempo razonable | no funcional · M | Medir peso del archivo y tiempo de carga con la red limitada de DevTools; el valor se ajusta tras la prueba de viabilidad 3D |
+| RNF-06 | Accesibilidad: objetivo WCAG 2.1 nivel AA en catálogo, fichas y formulario; el showroom ofrece una alternativa con fotografías | no funcional · S | Lighthouse (accesibilidad) y revisión manual con teclado |
+| RNF-07 | Si el navegador no soporta WebGL, la ficha sigue mostrando fotografías y un mensaje claro en lugar del showroom | no funcional · S | Desactivar WebGL en el navegador y comprobar el mensaje y las fotografías |
+| RNF-08 | Seguridad básica: validación en servidor del formulario y de los parámetros de filtro (consultas parametrizadas), CORS restringido y límite de envíos del formulario | no funcional · S | Pruebas con entradas inválidas y con intentos de inyección sobre datos de prueba |
+| REST-01 | Plazo: H1 el 26-11-2026, H2 el 21-01-2027 y primera versión funcional antes del 31-03-2027 | restricción · M | Fechas de entrega y commits en el repositorio |
+| REST-02 | Tecnologías de partida (restricción académica del ciclo): HTML5, CSS3 y JavaScript ES6+ con three.js; Java 21 y Spring Boot; base de datos SQL (MySQL o PostgreSQL); Git y GitHub | restricción · M | Revisión del repositorio: archivos de proyecto y dependencias (pom.xml o build.gradle) |
+| REST-03 | Cumplir la LSSI-CE (aviso legal, política de cookies y comunicaciones comerciales), el RGPD y la LOPDGDD, sin datos personales reales | restricción · M | Revisión del aviso legal, la política de cookies, el formulario y que no se ceden datos a terceros |
+| REST-04 | Coste económico 0 €: solo herramientas gratuitas o de código abierto (three.js, licencia MIT) | restricción · M | Lista de dependencias sin licencias de pago |
+| REST-05 | Alcance: fuera de la primera versión quedan la vista inferior, el interior del habitáculo y el cambio de llantas | restricción · M | Revisión funcional antes de la entrega: esas tres funciones no deben estar en el MVP |
+| REST-06 | Modelos 3D en formato glTF/GLB con licencia que permita su uso y la modificación de materiales (por ejemplo CC0 o CC-BY con atribución); se anotan autor, licencia, enlace y peso de cada uno | restricción · M | Tabla de modelos en el repositorio y revisión de cada licencia |
 
 ### Matriz de trazabilidad
 
@@ -131,40 +139,29 @@ Los casos de uso y los endpoints son una **propuesta** que se confirmará en la 
 | OBJ-02 Explorar el vehículo en 3D | RF-04 | CU-04 Cambiar el color | Showroom | Ver verificación de RF-04 |
 | OBJ-02 Explorar el vehículo en 3D | RF-10 | CU-03 Explorar en el showroom | Showroom | Ver verificación de RF-10 |
 | OBJ-02 Explorar el vehículo en 3D | RF-11 | CU-08 Consultar puntos de información | Showroom | Ver verificación de RF-11 |
-| OBJ-03 Guardar y comparar vehículos | RF-05 | CU-05 Gestionar favoritos y comparar | Favoritos y comparador | Ver verificación de RF-05 |
-| OBJ-04 Contactar con el concesionario | RF-06 | CU-06 Solicitar información | Formulario · `POST /api/solicitudes` | Ver verificación de RF-06 |
-| OBJ-05 Garantizar rendimiento, usabilidad y privacidad | RNF-01 a RNF-08 | Transversal | Toda la aplicación | Ver verificación de cada RNF |
-| OBJ-06 Cumplir plazo, tecnología, normativa y alcance | REST-01 a REST-06 | Transversal | Repositorio y documentación | Ver verificación de cada REST |
+| OBJ-03 Guardar, comparar y contactar | RF-05 | CU-05 Gestionar favoritos y comparar | Favoritos y comparador | Ver verificación de RF-05 |
+| OBJ-03 Guardar, comparar y contactar | RF-06 | CU-06 Solicitar información | Formulario · `POST /api/solicitudes` | Ver verificación de RF-06 |
+| OBJ-04 Cumplir calidad, plazo y normativa | RNF-01 a RNF-08 | Transversal | Toda la aplicación | Ver verificación de cada RNF |
+| OBJ-04 Cumplir calidad, plazo y normativa | REST-01 a REST-06 | Transversal | Repositorio y documentación | Ver verificación de cada REST |
 
 ## 5. Obligaciones fiscales, laborales y de prevención (CE 1g)
 
-**Obligaciones fiscales**
+La empresa tipo es un concesionario multimarca con personal contratado. Esta tabla resume las obligaciones que le afectan y la norma que las regula.
 
-- **IVA y régimen de bienes usados (REBU).** Ley 37/1992, de 28 de diciembre, del Impuesto sobre el Valor Añadido (BOE-A-1992-28740), arts. 135 a 139, y desarrollo en los arts. 50 y 51 del Real Decreto 1624/1992; obligaciones de facturación en el Real Decreto 1619/2012. La ficha oficial de la Agencia Tributaria «¿A quién se aplica el REBU?» define como revendedor a «quien realice de forma habitual entregas de bienes usados, objetos de arte, antigüedades y objetos de colección para su reventa» y remite a esa normativa (https://sede.agenciatributaria.gob.es/Sede/iva/regimenes-tributacion-iva/regimen-especial-bienes-usados/quien-se-aplica-rebu.html, 2026-11-13). El art. 135, apartado Tres, de la Ley 37/1992 excluye del régimen las entregas de los medios de transporte **nuevos** del art. 13.2 en las condiciones de los arts. 25.1 a 25.3; por tanto, un vehículo de ocasión sí puede acogerse a este régimen.
-  *Aplicación al proyecto:* es un encargo simulado: no se emite factura ni se realiza ninguna operación sujeta; la regla queda documentada en la ficha de producto del concesionario tipo.
+| Obligación | Por qué le toca | Norma (con enlace) | Estado |
+|---|---|---|---|
+| IVA y régimen especial de bienes usados (REBU) | Vende vehículos de ocasión como revendedor | Ley 37/1992, del IVA, arts. 135 a 139 (https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740); facturación en el Real Decreto 1619/2012 | `leído` (2026-11-23) |
+| Contrato de trabajo | Tiene personas contratadas | Estatuto de los Trabajadores, Real Decreto Legislativo 2/2015, art. 8 (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430) | `leído` (2026-11-23) |
+| Prevención de riesgos laborales con pantallas de visualización | La plantilla trabaja con ordenador | Ley 31/1995, de prevención de riesgos laborales, art. 14 (https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292) y Real Decreto 488/1997, anexo (https://www.boe.es/buscar/act.php?id=BOE-A-1997-8671) | `leído` (2026-11-23) |
+| Protección de datos y comunicaciones electrónicas | La aplicación guarda solicitudes de contacto | RGPD, art. 5 (https://www.boe.es/doue/2016/119/L00001-00088.pdf); LOPDGDD, arts. 6 y 7 (https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673); LSSI-CE, arts. 21 y 22 (https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758) | `leído` (2026-11-23) |
 
-**Obligaciones laborales**
+**Matiz del REBU.** El art. 135, apartado Tres, de la Ley 37/1992 excluye del régimen las entregas de medios de transporte **nuevos** del art. 13.2 en las condiciones de los arts. 25.1 a 25.3; por tanto, un vehículo de ocasión sí puede acogerse, y los vehículos nuevos tributan por el régimen general del IVA.
 
-- **Contrato de trabajo.** Real Decreto Legislativo 2/2015, de 23 de octubre, por el que se aprueba el texto refundido del Estatuto de los Trabajadores (BOE-A-2015-11430), art. 8: el contrato puede celebrarse por escrito o de palabra, pero deberán constar por escrito los supuestos que enumera el apartado 2, entre ellos los contratos por tiempo determinado con duración superior a cuatro semanas.
-- **Convenio colectivo aplicable a los concesionarios de vehículos:** pendiente de comprobar. En la sesión del 2026-11-13 no se localizó en el BOE un convenio colectivo estatal de concesionarios de vehículos a motor, así que no se cita ninguna norma colectiva para no inventarla. Pista para la búsqueda (sin verificar): podría existir un convenio autonómico o provincial, por ejemplo del comercio del metal; comprobarlo en el BOPA o en el registro de convenios REGCON.
+**Alcance.** En prevención se ha elegido el puesto de oficina con pantallas; el taller tiene además riesgos de máquinas, productos químicos y ruido, que se detallarán en H2. En lo laboral, además del contrato, la empresa asume el alta y la cotización en la Seguridad Social y el registro de jornada; queda pendiente localizar la norma concreta de estas dos.
 
-**Prevención de riesgos laborales (PRL)**
+**Aplicación al proyecto.** Es un encargo simulado: no se emite factura ni se realiza ninguna operación sujeta; la regla del REBU queda documentada en la ficha de producto del concesionario tipo. El formulario de contacto solo admite datos ficticios; si la demo se publica, mostrará un aviso («no introduzcas datos reales»), un aviso legal y una política de privacidad mínimos.
 
-- **Ley 31/1995, de 8 de noviembre, de prevención de riesgos laborales**, art. 14: el empresario debe garantizar la seguridad y la salud de los trabajadores en todos los trabajos, evaluar los riesgos, planificar la actividad preventiva e informar y formar a los trabajadores.
-- **Real Decreto 488/1997, de 4 de abril** (BOE-A-1997-8671), sobre obligaciones mínimas en materia de seguridad y salud en el trabajo con equipos que incluyen pantallas de visualización, y su Anexo VI: condiciones mínimas del puesto de trabajo con pantalla (mobiliario, iluminación, pausas), aplicable al puesto de desarrollo de este proyecto.
-
-**Protección de datos y comunicaciones electrónicas**
-
-- **RGPD:** Reglamento (UE) 2016/679, art. 5 (principios de licitud, lealtad y transparencia, limitación de la finalidad, minimización de datos, exactitud, limitación del plazo de conservación e integridad y confidencialidad). Texto consultado en el DOUE publicado en el BOE (DOUE-L-2016-80807, https://www.boe.es/doue/2016/119/L00001-00088.pdf), el 2026-11-13.
-- **LOPDGDD:** Ley Orgánica 3/2018, de 5 de diciembre (BOE-A-2018-16673), arts. 6 y 7, sobre condiciones del consentimiento.
-- **LSSI-CE:** Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información (BOE-A-2002-13758), art. 21 (prohibición de enviar comunicaciones publicitarias no solicitadas o no autorizadas por correo electrónico) y art. 22 (los dispositivos de almacenamiento y recuperación de datos en el equipo del destinatario requieren su consentimiento previo tras una información clara y completa).
-- **RGPD, art. 13** (información que debe darse a quien facilita sus datos) y **LSSI-CE, art. 10** (información general del prestador del servicio: aviso legal). *Pendiente de comprobar el texto exacto en el BOE antes de citarlos como definitivos.*
-- *Aplicación al proyecto:* no se recogen datos personales reales; el formulario de contacto es una simulación con datos ficticios y, si la demo se publica, mostrará un aviso («no introduzcas datos reales»), un aviso legal y una política de privacidad mínimos; si se instalan cookies no estrictamente necesarias, deberá existir política de cookies y consentimiento previo.
-
-**Consumo, propiedad intelectual y marcas** *(pendiente de comprobar en el BOE antes de H2)*
-
-- **Consumidores:** el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios (Real Decreto Legislativo 1/2007) regula la información de precios y de la oferta comercial; localizar los artículos aplicables a mostrar el precio final en el catálogo.
-- **Propiedad intelectual y marcas:** los modelos 3D y las fotografías de terceros tienen licencia propia (texto refundido de la Ley de Propiedad Intelectual, Real Decreto Legislativo 1/1996), y los logotipos y diseños de marcas de automóviles pueden estar protegidos (Ley 17/2001, de Marcas). *Aplicación al proyecto:* se usarán solo modelos con licencia compatible (REST-06) y se evitarán los que reproduzcan logotipos de marcas reales.
+**Pendiente de comprobar (antes de H2).** El **convenio colectivo** aplicable a los concesionarios: el 2026-11-13 no se localizó uno estatal en el BOE; buscarlo en el BOPA o en el registro REGCON. También quedan por localizar los artículos de **consumo** (precio final en el catálogo) y de **propiedad intelectual y marcas** (modelos y fotografías de terceros; se usarán solo con licencia compatible, según REST-06).
 
 ## 6. Ayudas y subvenciones (CE 1h)
 
@@ -181,23 +178,21 @@ Ayudas comprobadas el 2026-11-13:
 
 ## 7. Guion de trabajo (CE 1i)
 
-Fases, hitos y responsables. Los responsables son el alumno (Saúl), que ejecuta todas las fases, y el tutor, que revisa y aprueba los hitos; no hay más miembros en el equipo (encargo simulado). Las fechas marcadas como **propuesta** son mías y se confirmarán en el tablero.
+Fases, hitos y responsables. Las fechas son las del calendario del curso (provisionales hasta que se apruebe el del centro). El alumno ejecuta las fases; el tutor revisa y aprueba los hitos.
 
-| Fase | Contenido | Fechas | Responsable |
-|---|---|---|---|
-| F0 · Inicio | Sesión de inicio, propuesta y aprobación del proyecto | Inicio el 06-11-2026; aprobación el 12-11-2026 (confirmar que se ha producido) | Alumno con el tutor |
-| F1 · Investigación | Preguntas de búsqueda y tabla de soluciones del SOTA (apartados 1 y 2) hasta el 18-11-2026; hueco y diferenciación (apartado 5) hasta el 25-11-2026 | 06-11-2026 → 25-11-2026 | Alumno |
-| F2 · Entrega H1 | `01-analisis.md` completo y `01b-sota.md` en versión breve (apartados 1, 2 y 5) | **26-11-2026** | Alumno, revisión del tutor |
-| F3 · Prueba de viabilidad 3D | Cargar un modelo GLB, cambiar un material, mover la cámara con una transición, medir peso y fotogramas; decidir los modelos y cerrar el alcance 3D | 26-11-2026 → 18-12-2026 (**propuesta**) | Alumno |
-| F4 · Diseño y servidor | Modelo de datos, base de datos SQL y API REST con Java 21 y Spring Boot | 11-01-2027 → 21-01-2027 y siguientes (**propuesta**; fechas finales pendientes en el tablero) | Alumno |
-| F5 · Entrega H2 | SOTA completo (4-6 páginas) y análisis actualizado | **21-01-2027** | Alumno, revisión del tutor |
-| F6 · Frontend y showroom 3D | Catálogo, fichas, favoritos, comparación, formulario y escena de three.js con vistas, rotación, color y transiciones | 22-01-2027 → 12-03-2027 (**propuesta**) | Alumno |
-| F7 · Pruebas y despliegue | Pruebas de los requisitos, ajuste de rendimiento y accesibilidad, y despliegue básico de la demo | 13-03-2027 → 29-03-2027 (**propuesta**; incluye margen para imprevistos) | Alumno |
-| F8 · MVP | Primera versión funcional en el repositorio | **Antes del 31-03-2027** | Alumno, revisión del tutor |
+| Fase | Fechas | Tareas principales | Responsable | Hito |
+|---|---|---|---|---|
+| 1 Análisis | 6-nov a 26-nov-2026 | Cerrar `01-analisis.md` y la versión breve de `01b-sota.md`; entregar H1 | Alumno; el tutor aprueba | **H1** 26-nov-2026 |
+| 2 Diseño | 26-nov a 10-dic-2026 | Prueba de viabilidad 3D (cargar GLB, cambiar material, cámara, peso y fotogramas); modelo de datos y diseño de pantallas y API | Alumno | — |
+| 3 Planificación | 10-dic-2026 a 21-ene-2027 | Crear el tablero y el plan de tareas; entregar H2 | Alumno; el tutor aprueba | **H2** 21-ene-2027 |
+| 4 Implementación | 21-ene a 31-mar-2027 | API REST y base de datos; catálogo, fichas y formulario; showroom 3D con vistas, color y transiciones | Alumno | — |
+| 5 Pruebas | 1-abr a 23-abr-2027 | Probar los requisitos; medir rendimiento y revisar accesibilidad | Alumno | — |
+| 6 Despliegue | 26-abr a 7-may-2027 | Desplegar la demo; comprobar el MVP y entregar H3 | Alumno; el tutor aprueba | **H3** 7-may-2027 |
+| 7 Seguimiento, control y cierre | 11-feb a 18-jun-2027 (en paralelo a las fases 4, 5 y 6) | Registrar horas y avances cada semana; revisar desviaciones y ajustar el plan | Alumno; revisión del tutor | — |
 
-Origen de las fechas fijas: [`00-documentoInicio.md`](00-documentoInicio.md) (sesión de inicio, aprobación y plazo del MVP) y [`01b-sota.md`](01b-sota.md) (calendario de H1 y H2). La documentación final y la defensa quedan **pendientes de fechas** hasta que el tutor las comunique.
+Origen de las fechas: el calendario del curso (provisional) y [`00-documentoInicio.md`](00-documentoInicio.md) para la fecha del MVP. La documentación final y la defensa quedan **pendientes de fechas** hasta que el tutor las comunique.
 
-**Repositorio y tablero.** El repositorio es https://github.com/Saulpa/proyecto-final-daw-saul. El tablero de GitHub Projects está **pendiente de crear**; se usará para seguir las tareas de F3 a F8.
+**Repositorio y tablero.** El repositorio es https://github.com/Saulpa/proyecto-final-daw-saul. El tablero de GitHub Projects está **pendiente de crear**; se usará para seguir las tareas de las fases 2 a 6.
 
 ## 8. Glosario
 
@@ -207,11 +202,7 @@ Origen de las fechas fijas: [`00-documentoInicio.md`](00-documentoInicio.md) (se
 | Concesionario multimarca | Empresa que vende y da servicio posventa de vehículos de distintos fabricantes bajo su propia responsabilidad y riesgo | «concesionario oficial», «concesionario de red» (usos para fabricantes con red asignada) |
 | Posventa | Servicios posteriores a la venta: taller, mantenimiento, recambios y asesoría al cliente | «postventa», «after sales» |
 | Showroom 3D | Escena interactiva en el navegador donde el vehículo se ve desde varias cámaras, se gira libremente y se personaliza | «visor 3D», «galería 3D», «taller virtual» |
-| glTF / GLB | Formato de intercambio de modelos 3D para la web; `.glb` es la variante binaria en un solo archivo (Khronos, glTF 2.0 = ISO/IEC 12113:2022) | «objeto 3D», «modelo 3D» sin especificar formato |
-| MVP | Producto viable mínimo: primera versión funcional que reúne los requisitos esenciales | «versión final», «prototipo», «beta» |
-| Vista inferior | Perspectiva de cámara que muestra los bajos del vehículo, si el modelo tiene el detalle necesario | «vista de suelo», «vista de abajo» |
 | Punto de información (*hotspot*) | Marca sobre una parte del vehículo en el showroom que muestra un texto y coloca la cámara en esa zona | «etiqueta», «pin» |
-| Prueba de viabilidad 3D (*spike*) | Prueba técnica corta para comprobar la viabilidad del showroom antes de construir el resto | «prototipo» |
 
 ---
 
